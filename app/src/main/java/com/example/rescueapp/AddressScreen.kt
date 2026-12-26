@@ -19,6 +19,7 @@ fun AddressScreen(
     val context = LocalContext.current
     var address by remember { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    var isDeparted by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -46,7 +47,7 @@ fun AddressScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Кнопка «Начать выезд» — открывает Google Maps по geo:
+        // Кнопка «Начать выезд» — всегда видна
         Button(
             onClick = {
                 if (address.isBlank()) {
@@ -58,6 +59,7 @@ fun AddressScreen(
                 intent.setPackage("com.google.android.apps.maps")
                 try {
                     context.startActivity(intent)
+                    isDeparted = true
                 } catch (e: Exception) {
                     errorMessage = "Google Maps не установлен"
                 }
@@ -69,16 +71,20 @@ fun AddressScreen(
             Text("🚀 Начать выезд", fontSize = 18.sp)
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Кнопка «Я на месте» — переход на карту
-        OutlinedButton(
-            onClick = { onArrived() },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(64.dp)
-        ) {
-            Text("📍 Я на месте", fontSize = 18.sp)
+        // Кнопка «Я на месте» — появляется после первого нажатия «Начать выезд»
+        if (isDeparted) {
+            Spacer(modifier = Modifier.height(16.dp))
+            Button(
+                onClick = { onArrived() },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(64.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary
+                )
+            ) {
+                Text("📍 Я на месте", fontSize = 18.sp)
+            }
         }
 
         if (errorMessage != null) {

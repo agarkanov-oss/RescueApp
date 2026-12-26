@@ -294,22 +294,24 @@ fun MapScreen(
                         },
                         modifier = Modifier.weight(1f),
                         enabled = hasLocationPermission && !isSaving
-                    ) { Text("🛰️ GPS") }
-
+                    ) { Text("🛰️ Я здесь") }
                     Button(
                         onClick = {
                             selectedLocation?.let { loc ->
-                                val uri = "https://www.google.com/maps?q=${loc.latitude},${loc.longitude}"
-                                val intent = android.content.Intent(
-                                    android.content.Intent.ACTION_VIEW,
-                                    uri.toUri()
-                                )
-                                context.startActivity(intent)
+                                val text = "Координаты места происшествия:\n" +
+                                        "Широта: ${String.format(Locale.US, "%.6f", loc.latitude)}\n" +
+                                        "Долгота: ${String.format(Locale.US, "%.6f", loc.longitude)}\n" +
+                                        "https://www.google.com/maps?q=${loc.latitude},${loc.longitude}"
+                                val sendIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                                    type = "text/plain"
+                                    putExtra(android.content.Intent.EXTRA_TEXT, text)
+                                }
+                                context.startActivity(android.content.Intent.createChooser(sendIntent, "Отправить координаты"))
                             }
                         },
                         modifier = Modifier.weight(1f),
                         enabled = selectedLocation != null && !isSaving
-                    ) { Text("🗺️ Карты") }
+                    ) { Text("📤 Поделиться") }
 
                     Button(
                         onClick = { saveLocation() },
@@ -319,7 +321,7 @@ fun MapScreen(
                             containerColor = MaterialTheme.colorScheme.primary
                         )
                     ) {
-                        if (isSaving) Text("⏳") else Text("✅ Сохранить")
+                        if (isSaving) Text("⏳") else Text("✅ Далее")
                     }
                 }
 
