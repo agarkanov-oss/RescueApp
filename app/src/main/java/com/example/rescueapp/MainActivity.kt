@@ -26,7 +26,10 @@ class MainActivity : ComponentActivity() {
 
                 when (screen) {
                     "main" -> MainScreen(
-                        onStartClick = { screen = "map" }
+                        onStartClick = { screen = "address" }
+                    )
+                    "address" -> AddressScreen(
+                        onArrived = { screen = "map" }
                     )
                     "map" -> MapScreen(
                         dataStoreManager = dataStoreManager,
