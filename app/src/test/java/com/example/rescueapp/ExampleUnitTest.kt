@@ -1,4 +1,4 @@
-package com.example.rescureapp
+package com.example.rescueapp
 
 import org.junit.Test
 

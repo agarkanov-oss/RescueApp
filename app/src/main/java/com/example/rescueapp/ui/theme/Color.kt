@@ -1,4 +1,4 @@
-package com.example.rescureapp.ui.theme
+package com.example.rescueapp.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

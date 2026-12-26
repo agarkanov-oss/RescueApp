@@ -1,4 +1,4 @@
-package com.example.rescureapp
+package com.example.rescueapp
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

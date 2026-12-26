@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.rescureapp"
+    namespace = "com.example.rescueapp"
     compileSdk {
         version = release(37)
     }
